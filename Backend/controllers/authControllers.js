@@ -6,11 +6,15 @@ import transporter from '../config/mail.js';
 const ADMIN_EMAIL = 'ayushuvitiwari9091@gmail.com';
 const ADMIN_PASSWORD = '0016';
 
-// Safe email sender helper so auth never fails if internet/mail service is blocked
-const safeSendMail = async (mailOptions) => {
+// Completely non-blocking background mail sender (will not block HTTP request/response)
+const safeSendMail = (mailOptions) => {
     try {
         if (transporter && mailOptions.to) {
-            await transporter.sendMail(mailOptions);
+            transporter.sendMail(mailOptions, (err) => {
+                if (err) {
+                    console.warn("Mail sending warning (non-blocking):", err.message);
+                }
+            });
         }
     } catch (err) {
         console.warn("Email notice could not be sent (non-critical):", err.message);
@@ -30,7 +34,7 @@ export const ensureAdminUser = async () => {
                 role: 'admin'
             });
 
-            await safeSendMail({
+            safeSendMail({
                 from: process.env.Email || 'ayushuvitiwari9091@gmail.com',
                 to: process.env.Email || ADMIN_EMAIL,
                 subject: 'Admin Account Created - Ayush Store 🔐',
@@ -73,8 +77,8 @@ export const signupUser = async (req, res) => {
             role
         });
 
-        // Send welcome email asynchronously without blocking signup
-        await safeSendMail({
+        // Fire-and-forget email in background (never blocks signup response)
+        safeSendMail({
             from: process.env.Email || 'ayushuvitiwari9091@gmail.com',
             to: normalizedEmail,
             subject: "Welcome to Ayush Store! 🎉",
@@ -144,8 +148,8 @@ export const loginUser = async (req, res) => {
             { expiresIn: "7d" }
         );
 
-        // Send login notification mail asynchronously without blocking login
-        await safeSendMail({
+        // Fire-and-forget email in background (never blocks login response)
+        safeSendMail({
             from: process.env.Email || 'ayushuvitiwari9091@gmail.com',
             to: normalizedEmail,
             subject: 'Welcome Back to Ayush Store! 🛍️',

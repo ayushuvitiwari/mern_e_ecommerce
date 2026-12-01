@@ -109,7 +109,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
       <div className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
-        
+
         {/* 1. Hero Dynamic Slider with smooth category switch */}
         <HeroSlider onSelectCategory={(cat) => setCategory(cat)} />
 
@@ -121,8 +121,8 @@ export default function Home() {
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Popular Categories</h3>
             </div>
             {category && (
-              <button 
-                onClick={() => setCategory('')} 
+              <button
+                onClick={() => setCategory('')}
                 className="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-lg transition cursor-pointer"
               >
                 Clear Filter ✕
@@ -135,11 +135,10 @@ export default function Home() {
               <button
                 key={cat.id}
                 onClick={() => setCategory(cat.id)}
-                className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
-                  category === cat.id
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-200 -translate-y-1'
-                    : 'bg-white text-slate-700 border-slate-200/80 hover:border-indigo-300 hover:shadow-md hover:-translate-y-0.5'
-                }`}
+                className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${category === cat.id
+                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-200 -translate-y-1'
+                  : 'bg-white text-slate-700 border-slate-200/80 hover:border-indigo-300 hover:shadow-md hover:-translate-y-0.5'
+                  }`}
               >
                 <span className="text-2xl mb-1">{cat.icon}</span>
                 <span className="text-xs font-bold tracking-tight">{cat.label}</span>
@@ -209,11 +208,11 @@ export default function Home() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 z-10 relative">
               {flashDeals.map((prod) => (
-                <ProductCard 
-                  key={`flash-${prod._id}`} 
-                  product={prod} 
-                  onAddToCart={addToCart} 
-                  isAdding={addingId === prod._id} 
+                <ProductCard
+                  key={`flash-${prod._id}`}
+                  product={prod}
+                  onAddToCart={addToCart}
+                  isAdding={addingId === prod._id}
                 />
               ))}
             </div>
@@ -274,14 +273,14 @@ export default function Home() {
               No items matched "{search}". Try searching another name or reset filters.
             </p>
             <div className="flex justify-center gap-3">
-              <button 
-                onClick={() => { setSearch(''); setCategory(''); }} 
+              <button
+                onClick={() => { setSearch(''); setCategory(''); }}
                 className="px-5 py-2.5 text-xs font-bold text-slate-700 bg-slate-100 rounded-xl hover:bg-slate-200 transition cursor-pointer"
               >
                 Reset Filters
               </button>
-              <Link 
-                to="/admin/products/add" 
+              <Link
+                to="/admin/products/add"
                 className="px-5 py-2.5 text-xs font-bold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-sm transition"
               >
                 + Add Product in Admin

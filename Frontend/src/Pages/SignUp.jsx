@@ -29,86 +29,24 @@ const SignUp = () => {
 
     try {
       const response = await api.post("/auth/signup", form);
-
       const successMsg = response.data.message || "Registration successful!";
-
       setmsg(successMsg);
       setIsError(false);
+      setLoading(false); // Stop loading immediately before showing popup
 
-      await showSuccess(
-        'Account Created!',
-        'Your account has been registered successfully. Please sign in now.'
-      );
-
+      await showSuccess('Account Created!', 'Your account has been registered successfully. Please sign in now.');
       navigate('/login');
-
     } catch (err) {
       setIsError(true);
-
       const errMsg = err.response?.data?.message || "Server Error. Please try again.";
-
       setmsg(errMsg);
-
+      setLoading(false); // Stop loading immediately on error
       showError('Registration Failed', errMsg);
-
-    } finally {
-      setLoading(false);
     }
   };
 
   return (
     <div className='flex min-h-[80vh] items-center justify-center px-4 py-8'>
-
-      {/* White Loading Overlay */}
-      {loading && (
-        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white/95 backdrop-blur-md">
-
-          <div className="relative flex items-center justify-center">
-
-            {/* Outer Spinner */}
-            <div className="h-20 w-20 rounded-full border-[5px] border-indigo-100 border-t-indigo-600 animate-spin"></div>
-
-            {/* Center Icon */}
-            <div className="absolute flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
-              <svg
-                className="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m16-13a4 4 0 010 8m4 5v-2a4 4 0 00-3-3.87M9 11a4 4 0 100-8 4 4 0 000 8z"
-                />
-              </svg>
-            </div>
-
-          </div>
-
-          <h2 className="mt-7 text-xl font-extrabold tracking-tight text-slate-800">
-            Creating Your Account
-          </h2>
-
-          <p className="mt-2 text-sm text-slate-500">
-            Please wait while we set up your account...
-          </p>
-
-          {/* Loading Dots */}
-          <div className="mt-5 flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-indigo-600 animate-bounce"></span>
-            <span className="h-2 w-2 rounded-full bg-indigo-600 animate-bounce [animation-delay:150ms]"></span>
-            <span className="h-2 w-2 rounded-full bg-indigo-600 animate-bounce [animation-delay:300ms]"></span>
-          </div>
-
-          <p className="absolute bottom-8 text-xs font-medium tracking-wide text-slate-400">
-            SECURE REGISTRATION • PLEASE DON'T CLOSE THIS PAGE
-          </p>
-
-        </div>
-      )}
-
       <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-xl border border-slate-100 w-full max-w-md relative overflow-hidden">
 
         {/* Subtle Top Loading Line Animation */}
@@ -119,19 +57,11 @@ const SignUp = () => {
         )}
 
         <div className="text-center mb-8">
-
           <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-3 font-bold text-xl shadow-xs">
             ✨
           </div>
-
-          <h2 className='text-2xl sm:text-3xl font-black text-slate-900 tracking-tight'>
-            Create Account
-          </h2>
-
-          <p className='text-slate-500 text-xs sm:text-sm mt-1'>
-            Join Ayush Store for exclusive deals
-          </p>
-
+          <h2 className='text-2xl sm:text-3xl font-black text-slate-900 tracking-tight'>Create Account</h2>
+          <p className='text-slate-500 text-xs sm:text-sm mt-1'>Join Ayush Store for exclusive deals</p>
         </div>
 
         {msg && (
@@ -142,12 +72,8 @@ const SignUp = () => {
         )}
 
         <form onSubmit={handleSubmit} className='space-y-4'>
-
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-              Full Name *
-            </label>
-
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name *</label>
             <input
               type="text"
               name='name'
@@ -161,10 +87,7 @@ const SignUp = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-              Email Address *
-            </label>
-
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address *</label>
             <input
               type="email"
               name='email'
@@ -178,10 +101,7 @@ const SignUp = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-              Password *
-            </label>
-
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password *</label>
             <input
               type="password"
               name='password'
@@ -205,7 +125,6 @@ const SignUp = () => {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                 </svg>
-
                 <span>Creating Your Account...</span>
               </>
             ) : (
@@ -215,17 +134,14 @@ const SignUp = () => {
               </>
             )}
           </button>
-
         </form>
 
         <p className="mt-6 text-center text-xs text-slate-500">
           Already registered?{' '}
-
           <Link to="/login" className="font-bold text-indigo-600 hover:underline">
             Sign In here
           </Link>
         </p>
-
       </div>
     </div>
   );
